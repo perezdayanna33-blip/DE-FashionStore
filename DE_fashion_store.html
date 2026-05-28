@@ -1,0 +1,486 @@
+
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Lato:wght@300;400;700&display=swap');
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'Lato',sans-serif;background:#fff8fb;}
+.page{display:none}.page.active{display:block}
+nav{background:white;border-bottom:2px solid #fce4ec;padding:0 20px;position:sticky;top:0;z-index:50}
+.nav-in{max-width:1100px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;height:62px}
+.logo-c{width:36px;height:36px;border-radius:50%;background:#e91e63;display:flex;align-items:center;justify-content:center;color:white;font-family:'Playfair Display',serif;font-weight:700;font-size:15px}
+.nb{background:none;border:none;font-family:'Lato',sans-serif;font-size:12px;font-weight:700;color:#c2185b;cursor:pointer;padding:7px 11px;border-radius:8px;text-transform:uppercase;letter-spacing:.5px;transition:background .15s}
+.nb:hover,.nb.on{background:#fce4ec}
+.cbtn{background:#e91e63;border:none;border-radius:50%;width:38px;height:38px;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:17px;position:relative}
+.cbadge{position:absolute;top:-4px;right:-4px;background:#880e4f;color:white;border-radius:50%;width:17px;height:17px;font-size:10px;font-weight:700;display:flex;align-items:center;justify-content:center;display:none}
+.bp{background:#e91e63;color:white;border:none;padding:11px 22px;border-radius:50px;font-family:'Lato',sans-serif;font-size:13px;font-weight:700;cursor:pointer;transition:opacity .2s}
+.bp:hover{opacity:.88}
+.bo{background:transparent;color:#e91e63;border:2px solid #e91e63;padding:9px 20px;border-radius:50px;font-family:'Lato',sans-serif;font-size:13px;font-weight:700;cursor:pointer;transition:all .2s}
+.bo:hover{background:#e91e63;color:white}
+.tag{display:inline-block;background:#fce4ec;color:#880e4f;border-radius:50px;padding:4px 13px;font-size:11px;font-weight:700;letter-spacing:.5px;text-transform:uppercase}
+.card{background:white;border-radius:18px;border:1.5px solid #fce4ec;overflow:hidden;transition:transform .25s,box-shadow .25s}
+.card:hover{transform:translateY(-5px);box-shadow:0 14px 28px rgba(233,30,99,.13)}
+.cimg{background:#fce4ec;height:220px;display:flex;align-items:center;justify-content:center;font-size:68px;cursor:pointer;overflow:hidden;position:relative}
+.cimg img{width:100%;height:100%;object-fit:cover;object-position:top;transition:transform .35s ease}
+.cimg:hover img{transform:scale(1.06)}
+.cbody{padding:15px}
+.price{font-family:'Playfair Display',serif;font-size:19px;font-weight:700;color:#e91e63}
+.sbtn{background:white;border:1.5px solid #f48fb1;color:#c2185b;border-radius:7px;padding:4px 10px;font-size:11px;cursor:pointer;transition:all .15s}
+.sbtn:hover,.sbtn.on{background:#e91e63;border-color:#e91e63;color:white}
+.cpill{background:white;border:1.5px solid #f8bbd0;color:#880e4f;padding:6px 16px;border-radius:50px;font-family:'Lato',sans-serif;font-size:12px;font-weight:700;cursor:pointer;transition:all .2s;white-space:nowrap}
+.cpill:hover,.cpill.on{background:#e91e63;border-color:#e91e63;color:white}
+.sec{max-width:1100px;margin:0 auto;padding:44px 20px}
+.sh{text-align:center;margin-bottom:36px}
+.g4{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:18px}
+.g6{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:14px}
+.cc{background:#fce4ec;border-radius:18px;padding:24px 12px;text-align:center;cursor:pointer;border:1.5px solid #f8bbd0;transition:transform .2s}
+.cc:hover{transform:translateY(-3px)}
+.overlay{position:fixed;inset:0;background:rgba(136,14,79,.18);z-index:100;display:none}
+.drawer{position:fixed;right:0;top:0;bottom:0;width:340px;background:white;z-index:101;overflow-y:auto;box-shadow:-6px 0 28px rgba(233,30,99,.13);display:none;transform:translateX(100%);transition:transform .3s}
+.drawer.open{display:block;transform:translateX(0)}
+.dh{padding:18px 18px;border-bottom:1.5px solid #fce4ec;display:flex;justify-content:space-between;align-items:center}
+.ci{display:flex;gap:10px;margin-bottom:14px;padding:12px;background:#fff0f6;border-radius:12px}
+.ci-img{font-size:28px;width:48px;height:48px;background:white;border-radius:9px;display:flex;align-items:center;justify-content:center}
+.qb{background:#e91e63;color:white;border:none;border-radius:50%;width:20px;height:20px;cursor:pointer;font-weight:700;font-size:12px;display:flex;align-items:center;justify-content:center;line-height:1}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#880e4f;color:white;padding:11px 22px;border-radius:50px;font-family:'Lato',sans-serif;font-size:13px;font-weight:700;z-index:200;white-space:nowrap;display:none}
+.pv{max-width:860px;margin:0 auto;padding:36px 20px}
+.pvg{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start}
+.pvi{background:#fce4ec;border-radius:24px;height:420px;display:flex;align-items:center;justify-content:center;font-size:110px;overflow:hidden}
+.pvi img{width:100%;height:100%;object-fit:cover;object-position:top;border-radius:24px}
+.agrid{display:grid;grid-template-columns:1fr 1fr;gap:36px;align-items:center;margin-bottom:44px}
+.aimg{background:#fce4ec;border-radius:24px;height:260px;display:flex;align-items:center;justify-content:center;font-size:80px}
+.vg{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.vc{background:white;border-radius:18px;padding:24px 16px;border:1.5px solid #fce4ec;text-align:center}
+.fi{width:100%;padding:12px 16px;border-radius:12px;border:2px solid #f8bbd0;outline:none;font-family:'Lato',sans-serif;font-size:14px;color:#880e4f;background:#fff8fb;margin-bottom:18px}
+textarea.fi{resize:vertical;min-height:90px}
+.ir{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:24px;padding-top:20px;border-top:1.5px dashed #f8bbd0}
+@media(max-width:640px){
+  .nav-in .nb{display:none}
+  #page-home>div:first-child{grid-template-columns:1fr!important;padding:28px 16px 24px!important;gap:20px!important}
+  #page-home>div:first-child>div:last-child{order:-1}
+  #page-home>div:first-child>div:last-child>div{height:220px!important;border-radius:20px!important}
+  #page-home>div:nth-child(3){grid-template-columns:1fr!important;padding:28px 20px!important;margin:0 16px 32px!important;gap:14px!important;text-align:center}
+  #page-home>div:nth-child(3) h2{font-size:20px!important}
+  .g4{grid-template-columns:repeat(2,1fr)!important;gap:10px!important}
+  .g6{grid-template-columns:repeat(3,1fr)!important;gap:8px!important}
+  .cimg{height:160px!important}
+  .cbody{padding:10px!important}
+  .cbody p{display:none}
+  .price{font-size:16px!important}
+  .sec{padding:28px 14px!important}
+  .sh h1,.sh h2{font-size:22px!important}
+  .pvg{grid-template-columns:1fr!important;gap:20px!important}
+  .pvi{height:280px!important}
+  .pv{padding:20px 16px!important}
+  .agrid{grid-template-columns:1fr!important;gap:18px!important}
+  .aimg{height:200px!important}
+  .vg{grid-template-columns:1fr!important;gap:10px!important}
+  .drawer{width:100%!important}
+  .cc{padding:14px 6px!important}
+  #page-contact .sec>div{padding:22px 14px!important}
+}
+@media(max-width:380px){
+  .g4{grid-template-columns:1fr!important}
+}
+</style>
+
+<nav>
+  <div class="nav-in">
+    <div style="display:flex;align-items:center;gap:9px">
+      <div class="logo-c">D</div>
+      <div>
+        <div style="font-family:'Playfair Display',serif;font-size:19px;font-weight:700;color:#880e4f;letter-spacing:2px">D&E</div>
+        <div style="font-family:'Lato',sans-serif;font-size:8px;color:#f48fb1;letter-spacing:3px;text-transform:uppercase;margin-top:-2px">Fashion Store</div>
+      </div>
+    </div>
+    <div style="display:flex;gap:3px">
+      <button class="nb on" id="nb-home" onclick="go('home')">Inicio</button>
+      <button class="nb" id="nb-catalog" onclick="go('catalog')">Catálogo</button>
+      <button class="nb" id="nb-about" onclick="go('about')">Nosotras</button>
+      <button class="nb" id="nb-contact" onclick="go('contact')">Contacto</button>
+    </div>
+    <button class="cbtn" onclick="toggleCart()">🛍<span class="cbadge" id="cbadge">0</span></button>
+  </div>
+</nav>
+
+<!-- HOME -->
+<div id="page-home" class="page active">
+  <div style="max-width:1100px;margin:0 auto;padding:56px 20px 44px;display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:center">
+    <div>
+      <div style="font-family:'Lato',sans-serif;font-size:10px;letter-spacing:4px;color:#f48fb1;text-transform:uppercase;margin-bottom:12px">Nueva Colección 2026</div>
+      <h1 style="font-family:'Playfair Display',serif;font-size:clamp(36px,5vw,60px);font-weight:700;color:#880e4f;line-height:1.1;margin-bottom:20px">Viste lo que<br><em style="color:#e91e63">sientes</em></h1>
+      <p style="font-family:'Lato',sans-serif;font-size:16px;color:#c2185b;line-height:1.8;margin-bottom:30px;max-width:420px">Descubre moda femenina diseñada para que te sientas única, elegante y poderosa cada día.</p>
+      <div style="display:flex;gap:14px;flex-wrap:wrap">
+        <button class="bp" onclick="go('catalog')">Ver Colección</button>
+        <button class="bo" onclick="go('about')">Nuestra Historia</button>
+      </div>
+      <div style="display:flex;gap:28px;margin-top:40px">
+        <div><div style="font-family:'Playfair Display',serif;font-size:24px;font-weight:700;color:#e91e63">500+</div><div style="font-family:'Lato',sans-serif;font-size:10px;color:#f48fb1;letter-spacing:1px">Productos</div></div>
+        <div><div style="font-family:'Playfair Display',serif;font-size:24px;font-weight:700;color:#e91e63">2K+</div><div style="font-family:'Lato',sans-serif;font-size:10px;color:#f48fb1;letter-spacing:1px">Clientas felices</div></div>
+        <div><div style="font-family:'Playfair Display',serif;font-size:24px;font-weight:700;color:#e91e63">100%</div><div style="font-family:'Lato',sans-serif;font-size:10px;color:#f48fb1;letter-spacing:1px">Calidad</div></div>
+      </div>
+    </div>
+    <div style="position:relative">
+      <div style="background:#fce4ec;border-radius:32px;height:360px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden">
+        <img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?w=600&h=720&fit=crop&crop=top" alt="Moda D&E" style="width:100%;height:100%;object-fit:cover;object-position:top;border-radius:32px">
+        <div style="position:absolute;top:18px;right:18px;background:white;border-radius:14px;padding:9px 16px;font-family:'Playfair Display',serif;font-size:12px;color:#e91e63;font-weight:600">✨ Nueva llegada</div>
+        <div style="position:absolute;bottom:18px;left:18px;background:#e91e63;border-radius:14px;padding:9px 16px;font-family:'Lato',sans-serif;font-size:11px;color:white;font-weight:700">🚚 Envío GRATIS</div>
+      </div>
+    </div>
+  </div>
+
+  <div style="background:white;padding:44px 20px">
+    <div style="max-width:1100px;margin:0 auto">
+      <div class="sh"><span class="tag">Explora</span><h2 style="font-family:'Playfair Display',serif;font-size:30px;color:#880e4f;margin-top:10px">Nuestras Categorías</h2></div>
+      <div class="g6">
+        <div class="cc" onclick="go('catalog')"><div style="font-size:34px;margin-bottom:8px">🌸</div><div style="font-family:'Playfair Display',serif;font-size:13px;font-weight:600;color:#880e4f">Vestidos</div></div>
+        <div class="cc" onclick="go('catalog')"><div style="font-size:34px;margin-bottom:8px">👗</div><div style="font-family:'Playfair Display',serif;font-size:13px;font-weight:600;color:#880e4f">Blusas</div></div>
+        <div class="cc" onclick="go('catalog')"><div style="font-size:34px;margin-bottom:8px">👖</div><div style="font-family:'Playfair Display',serif;font-size:13px;font-weight:600;color:#880e4f">Pantalones</div></div>
+        <div class="cc" onclick="go('catalog')"><div style="font-size:34px;margin-bottom:8px">✨</div><div style="font-family:'Playfair Display',serif;font-size:13px;font-weight:600;color:#880e4f">Sets</div></div>
+        <div class="cc" onclick="go('catalog')"><div style="font-size:34px;margin-bottom:8px">🎀</div><div style="font-family:'Playfair Display',serif;font-size:13px;font-weight:600;color:#880e4f">Tops</div></div>
+        <div class="cc" onclick="go('catalog')"><div style="font-size:34px;margin-bottom:8px">💕</div><div style="font-family:'Playfair Display',serif;font-size:13px;font-weight:600;color:#880e4f">Faldas</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="sh"><span class="tag">Lo más nuevo</span><h2 style="font-family:'Playfair Display',serif;font-size:30px;color:#880e4f;margin-top:10px">Favoritas de la semana</h2></div>
+    <div class="g4" id="featured-grid"></div>
+    <div style="text-align:center;margin-top:32px"><button class="bp" onclick="go('catalog')">Ver todos los productos</button></div>
+  </div>
+
+  <div style="background:#880e4f;border-radius:24px;padding:48px 40px;margin:0 20px 48px;max-width:1100px;margin-left:auto;margin-right:auto;display:grid;grid-template-columns:1fr auto;gap:32px;align-items:center">
+    <div>
+      <h2 style="font-family:'Playfair Display',serif;font-size:30px;color:white;margin-bottom:10px">Envío gratis en tu primera compra 🎉</h2>
+      <p style="font-family:'Lato',sans-serif;color:rgba(255,255,255,.82);font-size:15px;line-height:1.7">Regístrate hoy y obtén envío gratuito en tu primer pedido.</p>
+    </div>
+    <button class="bp" style="background:white;color:#e91e63;white-space:nowrap" onclick="go('catalog')">¡Comprar ahora!</button>
+  </div>
+</div>
+
+<!-- CATALOG -->
+<div id="page-catalog" class="page">
+  <div class="sec">
+    <div class="sh"><span class="tag">Catálogo</span><h1 style="font-family:'Playfair Display',serif;font-size:36px;color:#880e4f;margin-top:10px">Toda la Colección</h1><p style="font-family:'Lato',sans-serif;color:#f48fb1;margin-top:6px">Encuentra tu look perfecto</p></div>
+    <div style="display:flex;gap:10px;margin-bottom:28px;flex-wrap:wrap;align-items:center">
+      <div style="flex:1;min-width:220px;position:relative">
+        <span style="position:absolute;left:14px;top:50%;transform:translateY(-50%);color:#f48fb1;font-size:16px">🔍</span>
+        <input id="search-input" type="text" placeholder="Buscar productos..." style="width:100%;padding:12px 14px 12px 38px;border-radius:50px;border:2px solid #f8bbd0;outline:none;font-family:'Lato',sans-serif;font-size:14px;color:#880e4f" oninput="filterProducts()">
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap" id="cat-pills"></div>
+    </div>
+    <div class="g4" id="catalog-grid"></div>
+  </div>
+</div>
+
+<!-- PRODUCT -->
+<div id="page-product" class="page">
+  <div class="pv">
+    <button onclick="go('catalog')" style="background:none;border:none;color:#c2185b;font-family:'Lato',sans-serif;font-size:13px;cursor:pointer;margin-bottom:28px;font-weight:700">← Volver al catálogo</button>
+    <div class="pvg">
+      <div class="pvi" id="pv-img">👗</div>
+      <div>
+        <span class="tag" id="pv-cat">Vestidos</span>
+        <h1 style="font-family:'Playfair Display',serif;font-size:28px;color:#880e4f;margin:12px 0 8px;font-weight:700" id="pv-name">Nombre</h1>
+        <div style="font-family:'Playfair Display',serif;font-size:30px;font-weight:700;color:#e91e63;margin-bottom:18px" id="pv-price">$0</div>
+        <p style="font-family:'Lato',sans-serif;font-size:15px;color:#c2185b;line-height:1.8;margin-bottom:22px" id="pv-desc">Desc</p>
+        <div style="margin-bottom:18px">
+          <div style="font-family:'Lato',sans-serif;font-size:11px;color:#f48fb1;letter-spacing:1px;text-transform:uppercase;font-weight:700;margin-bottom:10px">Colores</div>
+          <div id="pv-colors" style="display:flex;gap:7px;flex-wrap:wrap"></div>
+        </div>
+        <div style="margin-bottom:26px">
+          <div style="font-family:'Lato',sans-serif;font-size:11px;color:#f48fb1;letter-spacing:1px;text-transform:uppercase;font-weight:700;margin-bottom:10px">Selecciona tu talla</div>
+          <div id="pv-sizes" style="display:flex;gap:9px;flex-wrap:wrap"></div>
+        </div>
+        <button class="bp" id="pv-add" style="width:100%;padding:15px;font-size:15px" onclick="addFromProduct()">Selecciona una talla</button>
+        <div style="margin-top:20px;display:flex;gap:16px;flex-wrap:wrap">
+          <span style="font-family:'Lato',sans-serif;font-size:11px;color:#f48fb1">🚚 Envío gratis</span>
+          <span style="font-family:'Lato',sans-serif;font-size:11px;color:#f48fb1">↩️ Devoluciones 30 días</span>
+          <span style="font-family:'Lato',sans-serif;font-size:11px;color:#f48fb1">✅ Garantía de calidad</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<div id="page-about" class="page">
+  <div class="sec">
+    <div class="sh"><span class="tag">Nuestra historia</span><h1 style="font-family:'Playfair Display',serif;font-size:38px;color:#880e4f;margin-top:12px">Sobre D&E</h1><p style="font-family:'Lato',sans-serif;color:#f48fb1;font-size:16px;margin-top:8px">Moda con alma, elegancia con propósito</p></div>
+    <div class="agrid">
+      <div class="aimg" style="overflow:hidden"><img src="https://images.unsplash.com/photo-1469334031218-e382a71b716b?w=500&h=520&fit=crop&crop=top" alt="D&E Fashion" style="width:100%;height:100%;object-fit:cover;border-radius:24px"></div>
+      <div>
+        <h2 style="font-family:'Playfair Display',serif;font-size:24px;color:#880e4f;margin-bottom:16px">Nacimos para inspirarte</h2>
+        <p style="font-family:'Lato',sans-serif;color:#c2185b;line-height:1.9;font-size:14px">D&E nació con la visión de crear una tienda donde cada mujer encuentre prendas que la hagan sentir segura, bella y auténtica. Creemos que la moda es una forma de expresión personal, y cada pieza de nuestra colección está pensada con amor y dedicación.</p>
+        <div style="margin-top:20px;padding:16px 20px;background:#fff0f6;border-radius:14px;border-left:4px solid #e91e63">
+          <p style="font-family:'Playfair Display',serif;font-size:15px;color:#880e4f;font-style:italic">"La elegancia no es sinónimo de ostentación. Es una cuestión de equilibrio."</p>
+        </div>
+      </div>
+    </div>
+    <div class="vg">
+      <div class="vc"><div style="font-size:40px;margin-bottom:12px">🌸</div><h3 style="font-family:'Playfair Display',serif;font-size:18px;color:#880e4f;margin-bottom:10px">Calidad</h3><p style="font-family:'Lato',sans-serif;font-size:13px;color:#c2185b;line-height:1.7">Cada prenda pasa por rigurosos controles de calidad antes de llegar a ti.</p></div>
+      <div class="vc"><div style="font-size:40px;margin-bottom:12px">💕</div><h3 style="font-family:'Playfair Display',serif;font-size:18px;color:#880e4f;margin-bottom:10px">Estilo</h3><p style="font-family:'Lato',sans-serif;font-size:13px;color:#c2185b;line-height:1.7">Tendencias actuales adaptadas para la mujer moderna y segura de sí misma.</p></div>
+      <div class="vc"><div style="font-size:40px;margin-bottom:12px">✨</div><h3 style="font-family:'Playfair Display',serif;font-size:18px;color:#880e4f;margin-bottom:10px">Confianza</h3><p style="font-family:'Lato',sans-serif;font-size:13px;color:#c2185b;line-height:1.7">Más de 2,000 clientas satisfechas respaldan cada uno de nuestros diseños.</p></div>
+    </div>
+  </div>
+</div>
+
+<!-- CONTACT -->
+<div id="page-contact" class="page">
+  <div class="sec">
+    <div class="sh"><span class="tag">Escríbenos</span><h1 style="font-family:'Playfair Display',serif;font-size:36px;color:#880e4f;margin-top:10px">Contacto</h1><p style="font-family:'Lato',sans-serif;color:#f48fb1;margin-top:6px">Estamos aquí para ayudarte</p></div>
+    <div style="background:white;border-radius:24px;padding:40px;border:1.5px solid #fce4ec;max-width:620px;margin:0 auto">
+      <div id="contact-form">
+        <label class="form-label" style="display:block;font-family:'Lato',sans-serif;font-size:11px;color:#f48fb1;letter-spacing:1px;text-transform:uppercase;font-weight:700;margin-bottom:7px">🌸 Nombre completo</label>
+        <input id="c-name" class="fi" type="text" placeholder="Tu nombre">
+        <label class="form-label" style="display:block;font-family:'Lato',sans-serif;font-size:11px;color:#f48fb1;letter-spacing:1px;text-transform:uppercase;font-weight:700;margin-bottom:7px">✉️ Correo electrónico</label>
+        <input id="c-email" class="fi" type="email" placeholder="tu@correo.com">
+        <label class="form-label" style="display:block;font-family:'Lato',sans-serif;font-size:11px;color:#f48fb1;letter-spacing:1px;text-transform:uppercase;font-weight:700;margin-bottom:7px">💬 Mensaje</label>
+        <textarea id="c-msg" class="fi" placeholder="Escribe tu mensaje..."></textarea>
+        <button class="bp" style="width:100%;padding:15px;font-size:15px" onclick="sendContact()">Enviar mensaje 💕</button>
+      </div>
+      <div id="contact-thanks" style="display:none;text-align:center;padding:40px 0">
+        <div style="font-size:60px">💌</div>
+        <h2 style="font-family:'Playfair Display',serif;color:#880e4f;margin-top:14px">¡Mensaje enviado!</h2>
+        <p style="font-family:'Lato',sans-serif;color:#f48fb1;margin-top:8px">Te respondemos a la brevedad 💕</p>
+      </div>
+      <div class="ir">
+        <div style="text-align:center"><div style="font-size:22px;margin-bottom:5px">📍</div><div style="font-family:'Lato',sans-serif;font-size:10px;color:#f48fb1;text-transform:uppercase;font-weight:700;letter-spacing:1px">Ubicación</div><div style="font-family:'Lato',sans-serif;font-size:12px;color:#880e4f;margin-top:3px">Colima, México</div></div>
+        <div style="text-align:center"><div style="font-size:22px;margin-bottom:5px">📱</div><div style="font-family:'Lato',sans-serif;font-size:10px;color:#f48fb1;text-transform:uppercase;font-weight:700;letter-spacing:1px">WhatsApp</div><div style="font-family:'Lato',sans-serif;font-size:12px;color:#880e4f;margin-top:3px">312 000 0000</div></div>
+        <div style="text-align:center"><div style="font-size:22px;margin-bottom:5px">📧</div><div style="font-family:'Lato',sans-serif;font-size:10px;color:#f48fb1;text-transform:uppercase;font-weight:700;letter-spacing:1px">Email</div><div style="font-family:'Lato',sans-serif;font-size:12px;color:#880e4f;margin-top:3px">hola@destore.mx</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer style="background:#880e4f;color:#fce4ec;padding:32px 20px;text-align:center;margin-top:28px">
+  <div style="font-family:'Playfair Display',serif;font-size:24px;font-weight:700;letter-spacing:3px;margin-bottom:6px">D&E</div>
+  <p style="font-family:'Lato',sans-serif;font-size:11px;letter-spacing:2px;opacity:.7;text-transform:uppercase">Fashion Store · Elegancia que inspira</p>
+  <div style="border-top:1px solid rgba(255,255,255,.2);margin-top:18px;padding-top:14px;font-family:'Lato',sans-serif;font-size:11px;opacity:.45">© 2026 D&E Fashion Store · Todos los derechos reservados</div>
+</footer>
+
+<!-- CART DRAWER -->
+<div class="overlay" id="overlay" onclick="toggleCart()"></div>
+<div class="drawer" id="drawer">
+  <div class="dh">
+    <h2 style="font-family:'Playfair Display',serif;color:#880e4f;font-size:20px">Mi Carrito 🛍</h2>
+    <button onclick="toggleCart()" style="background:none;border:none;font-size:21px;cursor:pointer;color:#c2185b">✕</button>
+  </div>
+  <div style="padding:18px" id="cart-content"></div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const products=[
+  {id:1,name:"Vestido Floral Rojo",price:599,cat:"Vestidos",img:"https://images.unsplash.com/photo-1572804013309-59a88b7e92f1?w=400&h=500&fit=crop&crop=center",desc:"Vestido ligero con estampado floral, perfecto para primavera.",sizes:["XS","S","M","L"],colors:["Rojo","Blanco"]},
+  {id:2,name:"Pantalón Wide Leg",price:449,cat:"Pantalones",img:"https://images.unsplash.com/photo-1551854838-212c50b4c184?w=400&h=500&fit=crop&crop=center",desc:"Pantalón de corte ancho, moderno y cómodo para el día a día.",sizes:["S","M","L","XL"],colors:["Beige","Negro"]},
+  {id:3,name:"Conjunto Elegante",price:799,cat:"Sets",img:"https://images.unsplash.com/photo-1509631179647-0177331693ae?w=400&h=500&fit=crop&crop=top",desc:"Conjunto de dos piezas en tela satinada, look sofisticado.",sizes:["XS","S","M","L"],colors:["Champagne","Rosa palo"]},
+  {id:4,name:"Crop Top Encaje",price:279,cat:"Tops",img:"https://images.unsplash.com/photo-1618354691373-d851c5c3a990?w=400&h=500&fit=crop&crop=top",desc:"Top con detalles de encaje delicado, romántico y femenino.",sizes:["S","M","L"],colors:["Blanco","Rosa"]},
+  {id:5,name:"Blusa Fresca de Rayas",price:329,cat:"Blusas",img:"https://images.unsplash.com/photo-1583496661160-fb5886a0aaaa?w=400&h=500&fit=crop&crop=center",desc:"Blusa fresca con estampado de rayas, ideal para el verano.",sizes:["XS","S","M","L"],colors:["Blanco","Azul","Rosa"]},
+  {id:6,name:"Vestido Midi Elegante",price:849,cat:"Vestidos",img:"https://images.unsplash.com/photo-1595777457583-95e059d581b8?w=400&h=500&fit=crop&crop=top",desc:"Vestido midi con escote en V, para ocasiones especiales.",sizes:["XS","S","M","L","XL"],colors:["Rosa vino","Negro"]},
+  {id:7,name:"Vestido Boho Largo",price:720,cat:"Vestidos",img:"https://images.unsplash.com/photo-1496747611176-843222e1e57c?w=400&h=500&fit=crop&crop=top",desc:"Vestido largo estilo boho con detalles bordados, fluido y romántico.",sizes:["XS","S","M","L"],colors:["Blanco","Crema"]},
+  {id:8,name:"Conjunto Amarillo",price:650,cat:"Sets",img:"https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=400&h=500&fit=crop&crop=top",desc:"Conjunto vibrante en amarillo, fresco y lleno de energía para el verano.",sizes:["S","M","L","XL"],colors:["Amarillo","Blanco"]},
+  {id:9,name:"Short Cómodo",price:480,cat:"Shorts",img:"https://images.unsplash.com/photo-1506629082955-511b1aa562c8?w=400&h=500&fit=crop&crop=top",desc:"Short cómodo y a la moda, perfecto para el calor del día a día.",sizes:["XS","S","M","L"],colors:["Negro","Beige"]},
+  {id:10,name:"Vestido Elegante Escotado",price:950,cat:"Vestidos",img:"https://images.unsplash.com/photo-1539008835657-9e8e9680c956?w=400&h=500&fit=crop&crop=top",desc:"Vestido elegante con escote pronunciado, perfecto para salir de noche.",sizes:["XS","S","M","L"],colors:["Negro","Vino"]},
+  {id:11,name:"Camisa Oversize",price:310,cat:"Blusas",img:"https://images.unsplash.com/photo-1554568218-0f1715e72254?w=400&h=500&fit=crop&crop=top",desc:"Camisa oversize casual y cómoda, ideal para un look relajado.",sizes:["S","M","L","XL"],colors:["Blanco","Negro","Beige"]},
+  {id:12,name:"Vestido Ajustado",price:680,cat:"Vestidos",img:"https://images.unsplash.com/photo-1612336307429-8a898d10e223?w=400&h=500&fit=crop&crop=top",desc:"Vestido ajustado que resalta la figura, elegante y sensual.",sizes:["XS","S","M","L","XL"],colors:["Negro","Rojo","Verde"]}
+];
+
+let cart=[],currentPage='home',activeCategory='Todos',selectedProductId=null,pvSize='';
+
+const cats=['Todos',...new Set(products.map(p=>p.cat))];
+
+function go(page){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById('page-'+page).classList.add('active');
+  document.querySelectorAll('.nb').forEach(b=>b.classList.remove('on'));
+  const nb=document.getElementById('nb-'+page);
+  if(nb)nb.classList.add('on');
+  currentPage=page;
+  if(page==='home')renderFeatured();
+  if(page==='catalog')renderCatalog();
+  window.scrollTo(0,0);
+}
+
+function renderFeatured(){
+  const g=document.getElementById('featured-grid');
+  if(!g)return;
+  g.innerHTML=products.slice(0,4).map(p=>productCardHTML(p,'featured')).join('');
+}
+
+function renderCatalog(){
+  const search=(document.getElementById('search-input')||{}).value||'';
+  const pills=document.getElementById('cat-pills');
+  if(pills&&!pills.children.length){
+    pills.innerHTML=cats.map(c=>`<button class="cpill${c===activeCategory?' on':''}" onclick="setCat('${c}')">${c}</button>`).join('');
+  }
+  const filtered=products.filter(p=>(activeCategory==='Todos'||p.cat===activeCategory)&&p.name.toLowerCase().includes(search.toLowerCase()));
+  const g=document.getElementById('catalog-grid');
+  if(!g)return;
+  g.innerHTML=filtered.length?filtered.map(p=>productCardHTML(p,'catalog')).join(''):'<div style="grid-column:1/-1;text-align:center;padding:60px 0;font-family:Lato,sans-serif;color:#c2185b;font-size:16px">No encontramos productos 🔍</div>';
+}
+
+function filterProducts(){renderCatalog();}
+
+function setCat(c){
+  activeCategory=c;
+  document.querySelectorAll('.cpill').forEach(b=>{b.classList.toggle('on',b.textContent===c)});
+  renderCatalog();
+}
+
+function productCardHTML(p,ctx){
+  return `<div class="card">
+    <div class="cimg" onclick="openProduct(${p.id})"><img src="${p.img}" alt="${p.name}" loading="lazy"></div>
+    <div class="cbody">
+      <span class="tag" style="margin-bottom:8px;display:inline-block">${p.cat}</span>
+      <h3 onclick="openProduct(${p.id})" style="font-family:'Playfair Display',serif;font-size:15px;color:#880e4f;margin-bottom:5px;cursor:pointer;font-weight:600">${p.name}</h3>
+      <p style="font-family:'Lato',sans-serif;font-size:12px;color:#f48fb1;margin-bottom:11px;line-height:1.5">${p.desc.slice(0,55)}...</p>
+      <div style="display:flex;gap:5px;flex-wrap:wrap;margin-bottom:12px" id="sizes-${ctx}-${p.id}">
+        ${p.sizes.map(s=>`<button class="sbtn" onclick="selectSize(event,'${ctx}',${p.id},'${s}')">${s}</button>`).join('')}
+      </div>
+      <div style="display:flex;align-items:center;justify-content:space-between">
+        <span class="price">$${p.price.toLocaleString()}</span>
+        <button class="bp" style="padding:8px 15px;font-size:12px" onclick="addFromCard(${p.id},'${ctx}')">Añadir 🛍</button>
+      </div>
+    </div>
+  </div>`;
+}
+
+const cardSizes={};
+function selectSize(e,ctx,pid,size){
+  const key=ctx+'-'+pid;
+  cardSizes[key]=size;
+  const cont=document.getElementById('sizes-'+ctx+'-'+pid);
+  if(cont)cont.querySelectorAll('.sbtn').forEach(b=>{b.classList.toggle('on',b.textContent===size)});
+}
+
+function addFromCard(pid,ctx){
+  const key=ctx+'-'+pid;
+  const size=cardSizes[key];
+  if(!size){showToast('Elige una talla primero 💕');return;}
+  const p=products.find(x=>x.id===pid);
+  addToCart(p,size);
+}
+
+function openProduct(pid){
+  const p=products.find(x=>x.id===pid);
+  selectedProductId=pid;pvSize='';
+  document.getElementById('pv-img').innerHTML='<img src="'+p.img+'" alt="'+p.name+'">';
+  document.getElementById('pv-cat').textContent=p.cat;
+  document.getElementById('pv-name').textContent=p.name;
+  document.getElementById('pv-price').textContent='$'+p.price.toLocaleString();
+  document.getElementById('pv-desc').textContent=p.desc;
+  document.getElementById('pv-colors').innerHTML=p.colors.map(c=>`<span style="background:#fce4ec;color:#880e4f;padding:5px 13px;border-radius:50px;font-family:'Lato',sans-serif;font-size:12px;font-weight:700">${c}</span>`).join('');
+  document.getElementById('pv-sizes').innerHTML=p.sizes.map(s=>`<button class="sbtn" onclick="selectPvSize('${s}')" id="pvs-${s}">${s}</button>`).join('');
+  document.getElementById('pv-add').textContent='Selecciona una talla';
+  go('product');
+}
+
+function selectPvSize(s){
+  pvSize=s;
+  document.querySelectorAll('[id^="pvs-"]').forEach(b=>b.classList.remove('on'));
+  const b=document.getElementById('pvs-'+s);
+  if(b)b.classList.add('on');
+  document.getElementById('pv-add').textContent='Añadir al carrito 🛍';
+}
+
+function addFromProduct(){
+  if(!pvSize){showToast('Elige una talla primero 💕');return;}
+  const p=products.find(x=>x.id===selectedProductId);
+  addToCart(p,pvSize);
+}
+
+function addToCart(p,size){
+  const ex=cart.find(i=>i.id===p.id&&i.size===size);
+  if(ex)ex.qty++;
+  else cart.push({...p,size,qty:1});
+  updateCartBadge();
+  renderCartContent();
+  showToast('✨ '+p.name+' añadido!');
+}
+
+function updateCartBadge(){
+  const total=cart.reduce((a,c)=>a+c.qty,0);
+  const b=document.getElementById('cbadge');
+  b.textContent=total;
+  b.style.display=total>0?'flex':'none';
+}
+
+function renderCartContent(){
+  const c=document.getElementById('cart-content');
+  if(!c)return;
+  if(!cart.length){
+    c.innerHTML='<div style="text-align:center;padding:50px 0"><div style="font-size:56px">🛍️</div><p style="font-family:Lato,sans-serif;color:#c2185b;margin-top:14px;font-size:15px">Tu carrito está vacío</p><button class="bp" style="margin-top:18px" onclick="toggleCart();go(\'catalog\')">Ver Catálogo</button></div>';
+    return;
+  }
+  const total=cart.reduce((a,i)=>a+i.price*i.qty,0);
+  c.innerHTML=cart.map(i=>`
+    <div class="ci">
+      <div class="ci-img" style="overflow:hidden;border-radius:9px"><img src="${i.img}" alt="${i.name}" style="width:48px;height:48px;object-fit:cover;object-position:top;border-radius:9px"></div>
+      <div style="flex:1">
+        <div style="font-family:'Playfair Display',serif;font-weight:600;color:#880e4f;font-size:14px">${i.name}</div>
+        <div style="font-family:'Lato',sans-serif;font-size:11px;color:#f48fb1;margin-top:2px">Talla: ${i.size}</div>
+        <div style="display:flex;align-items:center;gap:7px;margin-top:7px">
+          <button class="qb" onclick="changeQty(${i.id},'${i.size}',-1)">−</button>
+          <span style="font-family:'Lato',sans-serif;font-weight:700;color:#880e4f">${i.qty}</span>
+          <button class="qb" onclick="changeQty(${i.id},'${i.size}',1)">+</button>
+          <span style="margin-left:auto;font-family:'Lato',sans-serif;font-weight:700;color:#c2185b">$${(i.price*i.qty).toLocaleString()}</span>
+        </div>
+      </div>
+      <button onclick="removeItem(${i.id},'${i.size}')" style="background:none;border:none;color:#f48fb1;cursor:pointer;font-size:16px;align-self:flex-start">✕</button>
+    </div>`).join('')+`
+    <div style="border-top:2px dashed #f8bbd0;padding-top:18px;margin-top:6px">
+      <div style="display:flex;justify-content:space-between;margin-bottom:6px"><span style="font-family:'Lato',sans-serif;color:#880e4f">Envío</span><span style="font-family:'Lato',sans-serif;color:#4caf50;font-weight:700">Gratis 🎉</span></div>
+      <div style="display:flex;justify-content:space-between;margin-bottom:20px"><span style="font-family:'Playfair Display',serif;color:#880e4f;font-weight:700;font-size:16px">Total</span><span style="font-family:'Playfair Display',serif;color:#e91e63;font-weight:700;font-size:20px">$${total.toLocaleString()}</span></div>
+      <button class="bp" style="width:100%;padding:14px;font-size:15px" onclick="placeOrder()">Realizar Pedido 💕</button>
+    </div>`;
+}
+
+function changeQty(id,size,d){
+  const i=cart.find(x=>x.id===id&&x.size===size);
+  if(i){i.qty=Math.max(1,i.qty+d);}
+  updateCartBadge();renderCartContent();
+}
+function removeItem(id,size){
+  cart=cart.filter(x=>!(x.id===id&&x.size===size));
+  updateCartBadge();renderCartContent();
+}
+function placeOrder(){
+  cart=[];updateCartBadge();renderCartContent();
+  toggleCart();showToast('✅ ¡Pedido realizado! Gracias por comprar en D&E 💕');
+}
+
+function toggleCart(){
+  const d=document.getElementById('drawer'),o=document.getElementById('overlay');
+  const open=d.classList.contains('open');
+  d.classList.toggle('open',!open);
+  o.style.display=open?'none':'block';
+  if(!open)renderCartContent();
+}
+
+function showToast(msg){
+  const t=document.getElementById('toast');
+  t.textContent=msg;t.style.display='block';
+  clearTimeout(window._tt);
+  window._tt=setTimeout(()=>{t.style.display='none';},2600);
+}
+
+function sendContact(){
+  const n=document.getElementById('c-name').value;
+  const e=document.getElementById('c-email').value;
+  const m=document.getElementById('c-msg').value;
+  if(!n||!e||!m){showToast('Llena todos los campos 💕');return;}
+  document.getElementById('contact-form').style.display='none';
+  document.getElementById('contact-thanks').style.display='block';
+  setTimeout(()=>{
+    document.getElementById('contact-form').style.display='block';
+    document.getElementById('contact-thanks').style.display='none';
+    document.getElementById('c-name').value='';
+    document.getElementById('c-email').value='';
+    document.getElementById('c-msg').value='';
+  },3500);
+}
+
+renderFeatured();
+</script>
